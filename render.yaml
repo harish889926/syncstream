@@ -1,5 +1,5 @@
 # Render Blueprint — free web service for the SyncStream backend.
-# The frontend goes on Vercel (client/vercel.json), movies on Cloudflare R2,
+# The frontend goes on Vercel (client/vercel.json), movies on Backblaze B2 (or Cloudflare R2),
 # and the database on Turso, so this service holds NO state on its disk:
 # sleeping after 15 min idle and ephemeral filesystems are fine.
 # Full walkthrough: DEPLOY.md
@@ -27,8 +27,17 @@ services:
         value: "8192"
       - key: VIDEO_RETENTION_HOURS
         value: "72"
-      # Cloudflare R2 (movies/subtitles)
+      # Object storage (movies/subtitles): Backblaze B2 or Cloudflare R2.
+      # B2: R2_ENDPOINT=https://s3.<region>.backblazeb2.com, R2_REGION=<region>,
+      # R2_FORCE_PATH_STYLE=1, keys = bucket application key ID + application key.
+      # R2: set R2_ACCOUNT_ID and leave endpoint/region/path-style unset.
       - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ENDPOINT
+        sync: false
+      - key: R2_REGION
+        sync: false
+      - key: R2_FORCE_PATH_STYLE
         sync: false
       - key: R2_ACCESS_KEY_ID
         sync: false
