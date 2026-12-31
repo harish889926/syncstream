@@ -1,0 +1,16 @@
+node_modules/
+dist/
+*.db
+*.db-shm
+*.db-wal
+.env
+server/uploads/*
+!server/uploads/.gitkeep
+server/local-videos/*
+!server/local-videos/.gitkeep
+server/public/
+server/data/
+client/public/icons/*.png
+*.tsbuildinfo
+*.zip
+.DS_Store

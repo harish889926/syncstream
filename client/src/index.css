@@ -1,0 +1,93 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% -10%, rgba(139, 92, 246, 0.18), transparent),
+    radial-gradient(ellipse 70% 50% at 100% 0%, rgba(59, 130, 246, 0.14), transparent),
+    #07070b;
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #26263c; border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: #34345a; }
+
+.glass {
+  background: rgba(19, 19, 32, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+.font-display {
+  font-family: "Space Grotesk", sans-serif;
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fade-in-up 0.35s ease-out both;
+}
+
+/* Whatever element the Fullscreen API targets (the video + chat overlay
+   stage, in Room.tsx) should stretch to fill the screen and stay black —
+   otherwise some browsers leave it at its normal in-page size/background. */
+:fullscreen,
+:-webkit-full-screen {
+  width: 100%;
+  height: 100%;
+  background: #000;
+}
+
+/* A visible focus ring is load-bearing on Android TV and other D-pad/remote
+   driven browsers — there is no cursor, so this outline is the only way to
+   see which button is currently selected before pressing OK/Enter. Uses
+   :focus-visible so it shows for keyboard/remote navigation, not mouse clicks. */
+:focus-visible {
+  outline: 3px solid #a78bfa;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Cinema backdrop for auth pages: vignette + faint marquee glow. */
+.cinema-bg {
+  background:
+    radial-gradient(ellipse 60% 45% at 50% 0%, rgba(139, 92, 246, 0.22), transparent),
+    radial-gradient(ellipse 50% 40% at 85% 100%, rgba(59, 130, 246, 0.16), transparent);
+}
+
+/* Emoji reactions floating up over the video (components/Reactions.tsx). */
+@keyframes reaction-float {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  12% { opacity: 1; transform: translate(calc(var(--drift, 0px) * 0.3), -40px) scale(1.15); }
+  100% { transform: translate(var(--drift, 0px), -46vh) scale(1); opacity: 0; }
+}
+.reaction-float {
+  animation: reaction-float 3.2s ease-out both;
+}
+
+/* "Start together" countdown numbers. */
+@keyframes countdown-pop {
+  0% { transform: scale(1.6); opacity: 0; }
+  30% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(0.92); opacity: 0.9; }
+}
+.countdown-pop {
+  animation: countdown-pop 0.9s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reaction-float, .countdown-pop, .animate-fade-in-up {
+    animation-duration: 0.01s;
+  }
+}

@@ -1,0 +1,48 @@
+# Render Blueprint — free web service for the SyncStream backend.
+# The frontend goes on Vercel (client/vercel.json), movies on Cloudflare R2,
+# and the database on Turso, so this service holds NO state on its disk:
+# sleeping after 15 min idle and ephemeral filesystems are fine.
+# Full walkthrough: DEPLOY.md
+services:
+  - type: web
+    name: syncstream-api
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRES_IN
+        value: 7d
+      # Your Vercel URL(s), comma-separated, e.g. https://syncstream.vercel.app
+      - key: CLIENT_ORIGIN
+        sync: false
+      - key: MAX_UPLOAD_MB
+        value: "8192"
+      - key: VIDEO_RETENTION_HOURS
+        value: "72"
+      # Cloudflare R2 (movies/subtitles)
+      - key: R2_ACCOUNT_ID
+        sync: false
+      - key: R2_ACCESS_KEY_ID
+        sync: false
+      - key: R2_SECRET_ACCESS_KEY
+        sync: false
+      - key: R2_BUCKET
+        sync: false
+      # Turso (database)
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false
+      # Optional: Cloudflare TURN for voice/video calls
+      - key: CF_TURN_KEY_ID
+        sync: false
+      - key: CF_TURN_API_TOKEN
+        sync: false
